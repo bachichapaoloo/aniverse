@@ -4,7 +4,7 @@ import 'package:aniverse/config/app_config.dart';
 import 'package:aniverse/models/anime_details.dart';
 import 'package:http/http.dart' as http;
 
-Future<AnimeDetails> getAnimeByRankingTypeApi({
+Future<AnimeDetails> getAnimeByDetailsApi({
   required int id,
 }) async {
   final baseUrl =
