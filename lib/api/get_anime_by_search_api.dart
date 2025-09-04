@@ -1,28 +1,32 @@
 import 'dart:convert';
 
-import 'package:aniverse/config/app_config.dart';
-import 'package:aniverse/models/anime.dart';
-import 'package:aniverse/models/anime_info.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-Future<Iterable<Anime>> getAnimeBySearchApi({
+import '/config/app_config.dart';
+import '/models/anime.dart';
+import '/models/anime_info.dart';
+
+Future<Iterable<Anime>> getAnimebySearchApi({
   required String query,
-  required int limit,
 }) async {
-  final baseUrl = 'https://api.myanimelist.net/v2/anime/ranking?ranking_type=$query&limit=10';
+  final baseUrl = "https://api.myanimelist.net/v2/anime?q=$query&limit=10";
 
   final response = await http.get(Uri.parse(baseUrl), headers: {
     'X-MAL-CLIENT-ID': clientId,
   });
+
   if (response.statusCode == 200) {
-    final Map<String, dynamic> data = jsonDecode(response.body);
+    // Successful response
+    final Map<String, dynamic> data = json.decode(response.body);
     AnimeInfo animeInfo = AnimeInfo.fromJson(data);
     Iterable<Anime> animes = animeInfo.animes;
 
     return animes;
   } else {
-    print("Error: ${response.statusCode}");
-    print("Body: ${response.body}");
-    throw Exception("Failed to get data!");
+    // Error handling
+    debugPrint("Error: ${response.statusCode}");
+    debugPrint("Body: ${response.body}");
+    return [];
   }
 }

@@ -1,5 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first, deprecated_member_use
 import 'package:aniverse/screens/animes_screen.dart';
+import 'package:aniverse/screens/categories_screen.dart';
+import 'package:aniverse/screens/search_screen.dart';
+import 'package:aniverse/screens/widgets/settings_screen.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -34,9 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final _screens = const [
     AnimesScreen(),
-    Center(child: Text('Search Screen')),
-    Center(child: Text('Category Screen')),
-    Center(child: Text('Settings Screen')),
+    SearchScreen(),
+    CategoriesScreen(),
+    SettingsScreen(),
   ];
 
   @override
@@ -47,6 +50,8 @@ class _HomeScreenState extends State<HomeScreen> {
           elevation: 12,
           backgroundColor: Theme.of(context).dialogBackgroundColor,
           destinations: _destinations,
+          selectedIndex: _selectedIndex,
+          animationDuration: const Duration(milliseconds: 200),
           onDestinationSelected: (value) {
             setState(() {
               _selectedIndex = value;

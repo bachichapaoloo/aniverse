@@ -7,12 +7,14 @@ import 'package:aniverse/common/widgets/network_image_view.dart';
 import 'package:aniverse/common/widgets/read_more_text.dart';
 import 'package:aniverse/core/screens/error_screen.dart';
 import 'package:aniverse/core/widgets/loader.dart';
+import 'package:aniverse/cubits/anime_language_cubit.dart';
 import 'package:aniverse/models/anime_details.dart';
 import 'package:aniverse/models/picture.dart';
 import 'package:aniverse/screens/widgets/info_text.dart';
 import 'package:aniverse/views/similar_animes_view.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AnimeDetailsScreen extends StatelessWidget {
   const AnimeDetailsScreen({super.key, required this.id});
@@ -146,15 +148,20 @@ class AnimeDetailsScreen extends StatelessWidget {
     required String englishName,
     required String name,
   }) =>
-      Builder(
-        builder: (context) {
-          return Text(
-            englishName,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w500,
-              color: Theme.of(context).primaryColor,
-            ),
+      BlocBuilder<AnimeLanguageCubit, bool>(
+        builder: (context, state) {
+          bool isEnglish = state;
+          return Builder(
+            builder: (context) {
+              return Text(
+                isEnglish ? englishName : name,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                  color: Theme.of(context).primaryColor,
+                ),
+              );
+            },
           );
         },
       );
