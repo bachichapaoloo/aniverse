@@ -1,7 +1,7 @@
 import 'package:aniverse/api/get_anime_by_ranking_type.dart';
 import 'package:aniverse/core/screens/error_screen.dart';
 import 'package:aniverse/core/widgets/loader.dart';
-import 'package:aniverse/screens/widgets/ranked_animes_list_view.dart';
+import 'package:aniverse/views/ranked_animes_list_view.dart';
 import 'package:flutter/material.dart';
 
 class ViewAllAnimesScreen extends StatelessWidget {

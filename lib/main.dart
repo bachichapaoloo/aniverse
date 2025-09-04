@@ -1,3 +1,4 @@
+import 'package:aniverse/config/theme/app_theme.dart';
 import 'package:aniverse/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -10,7 +11,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
       debugShowCheckedModeBanner: false,
       home: HomeScreen(),
     );

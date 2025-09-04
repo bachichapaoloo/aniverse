@@ -24,8 +24,11 @@ class _AnimesScreenState extends State<AnimesScreen> {
       body: const SingleChildScrollView(
           child: Column(children: [
         SizedBox(
-          height: 300,
-          child: TopAnimesList(),
+          height: 320,
+          child: Padding(
+            padding: EdgeInsets.all(12),
+            child: TopAnimesList(),
+          ),
         ),
         Padding(
           padding: Paddings.noBottomPadding,

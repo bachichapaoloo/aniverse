@@ -14,20 +14,18 @@ class IosBackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onPressed,
-      child: SizedBox(
-        child: Container(
-          width: 35,
-          height: 35,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.0),
-            color: Theme.of(context).shadowColor,
-          ),
-          alignment: Alignment.center,
-          child: Icon(
-            Icons.arrow_back_ios_new,
-            size: 20,
-            color: Theme.of(context).primaryColor,
-          ),
+      child: Container(
+        width: 35,
+        height: 35,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.0),
+          color: Theme.of(context).shadowColor,
+        ),
+        alignment: Alignment.center,
+        child: Icon(
+          Icons.arrow_back_ios_new,
+          size: 20,
+          color: Theme.of(context).primaryColor,
         ),
       ),
     );

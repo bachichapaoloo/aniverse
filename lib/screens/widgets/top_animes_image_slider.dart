@@ -35,7 +35,7 @@ class _TopAnimesImageSliderState extends State<TopAnimesImageSlider> {
               );
             },
             options: CarouselOptions(
-              enlargeFactor: 0.22,
+              enlargeFactor: 0.20,
               onPageChanged: (index, reason) {
                 setState(() {
                   _currentPageIndex = index;
